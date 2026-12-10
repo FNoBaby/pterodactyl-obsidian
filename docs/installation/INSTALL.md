@@ -53,7 +53,7 @@ Pterodactyl 2.0 keeps extensions in two directories of its own, both in the offi
 Not needed: **`/app/themes`**. Pterodactyl 2.0.0 never reads it; themes are extensions and live in
 `/app/extensions`. An existing mount there is harmless and can stay or go.
 
-**Remove any mount over `/app/public` or `/app/resources`** (for example one left from NookTheme). They
+**Remove any mount over `/app/public` or `/app/resources`** (for example one left from a 1.x theme). They
 hide the panel's own files and break it on every upgrade.
 
 In the panel service of your compose file (use your own host paths on the left):
@@ -185,4 +185,4 @@ again. Alternatively set `PTERODACTYL_EXTENSIONS_FILES_DISK` to another **privat
 | Logo or sign-in background gone after recreating the container | `/app/storage/app/private` is not mounted: add the mount, recreate, upload again. |
 | `Extension "obsidian" … requires panel …` | The panel is older than 2.0.0. Upgrade the panel. |
 | Checksum mismatch | The archive is damaged or not the released one. Copy both files again. |
-| Blank pages or missing assets after a panel upgrade (NookTheme leftovers) | Remove the `/app/public` and `/app/resources` mounts, recreate the container. |
+| Blank pages or missing assets after a panel upgrade (1.x theme leftovers) | Remove the `/app/public` and `/app/resources` mounts, recreate the container. |

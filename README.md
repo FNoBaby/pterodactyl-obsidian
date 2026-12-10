@@ -1,10 +1,15 @@
-# Obsidian
+# Obsidian: a dark theme for Pterodactyl 2.0
 
-A dark theme for **Pterodactyl Panel 2.0**: near-black zinc surfaces, one accent colour, a persistent
-sidebar, and server cards that show live usage at a glance.
+[![Pterodactyl 2.0](https://img.shields.io/badge/Pterodactyl-2.0-0e4688)](https://github.com/pterodactyl/panel)
+[![Latest release](https://img.shields.io/github/v/release/FNoBaby/pterodactyl-obsidian)](https://github.com/FNoBaby/pterodactyl-obsidian/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-It installs as a native Pterodactyl 2.0 theme, from the admin area. It changes no panel files, and the
-stock look is one click away at any time.
+A modern dark theme built for **Pterodactyl Panel 2.0**: near-black surfaces, one accent colour, a
+persistent sidebar, and server cards that show live usage at a glance.
+
+Made for Pterodactyl 2.0's new theme system: install it from the admin area, with no panel files
+changed and no rebuild. Panel upgrades no longer wipe your theme, and the stock look is one click away
+at any time.
 
 ![Dashboard](docs/screenshots/chromium/dashboard-grid.png)
 
@@ -75,8 +80,8 @@ service should have:
 
 The first two are in the official example compose file. Use your own host paths on the left.
 
-> Coming from NookTheme or another 1.x theme? **Remove any mount over `/app/public` or `/app/resources`.**
-> Those hide the panel's own files and break 2.0.
+> Upgrading from Pterodactyl 1.x with a custom theme? **Remove any mount over `/app/public` or
+> `/app/resources`.** Those hide the panel's own files and break 2.0.
 
 If you changed anything, apply it with `docker compose up -d`.
 
