@@ -26,7 +26,7 @@ Security problems: **do not open a public issue**; see [SECURITY.md](SECURITY.md
    - A view that replaces another keeps every slot the original rendered, so other extensions keep working.
    - Colours come from tokens, and text keeps WCAG AA contrast.
    - No remote URLs, analytics or tracking.
-   - No code or assets copied from NookTheme (GPL-3.0).
+   - No code or assets copied from other themes or projects unless their licence allows it under MIT.
 4. Check it:
 
    ```sh

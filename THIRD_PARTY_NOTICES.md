@@ -25,5 +25,4 @@ hereby granted, provided that the above copyright notice and this permission not
 The MIT License (MIT). Pterodactyl®, Copyright © Dane Everitt and contributors. The theme is built against the SDK
 and runs inside the panel; see https://github.com/pterodactyl/panel/blob/v2.0.0/LICENSE.md.
 
-Pterodactyl® is a registered trademark of its owner. Obsidian is not affiliated with or endorsed by the Pterodactyl project. NookTheme was studied for visual
-ideas only; none of its code or assets are included.
+Pterodactyl® is a registered trademark of its owner. Obsidian is not affiliated with or endorsed by the Pterodactyl project.
