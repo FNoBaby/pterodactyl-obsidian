@@ -1,0 +1,108 @@
+{
+    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "id": "obsidian",
+    "type": "theme",
+    "name": "Obsidian",
+    "version": "1.0.0",
+    "author": "F_No_Baby",
+    "description": "A minimal, premium dark theme: a collapsible sidebar, server cards with live usage, and admin-selectable accent colours.",
+    "icon": "gem",
+    "requires": { "panel": "^2.0.0-dev", "sdk": ">=2.0.0 <3.0" },
+    "ui": { "entry": "dist/client.js" },
+    "theme": {
+        "stylesheet": "dist/theme.css",
+        "schemes": ["dark"],
+        "settings": {
+            "accent": {
+                "type": "select",
+                "label": "Accent colour",
+                "help": "Colours active navigation, primary buttons, focus rings and meters. Status colours stay fixed.",
+                "tab": "Appearance",
+                "options": {
+                    "emerald": "Emerald",
+                    "indigo": "Indigo",
+                    "purple": "Purple",
+                    "blue": "Blue",
+                    "rose": "Rose",
+                    "orange": "Orange",
+                    "cyan": "Cyan",
+                    "custom": "Custom"
+                },
+                "default": "emerald",
+                "attribute": "data-obsidian-accent"
+            },
+            "customAccent": {
+                "type": "color",
+                "label": "Custom accent",
+                "help": "Used when the accent colour is Custom. Text on it switches between light and dark for contrast.",
+                "tab": "Appearance",
+                "default": "#34d399",
+                "token": "--obsidian-custom-accent"
+            },
+            "radius": {
+                "type": "select",
+                "label": "Corner radius",
+                "tab": "Appearance",
+                "options": { "sharp": "Sharp", "default": "Default", "round": "Round" },
+                "default": "default",
+                "attribute": "data-obsidian-radius"
+            },
+            "density": {
+                "type": "select",
+                "label": "Density",
+                "tab": "Appearance",
+                "options": { "comfortable": "Comfortable", "compact": "Compact" },
+                "default": "comfortable",
+                "attribute": "data-obsidian-density"
+            },
+            "motion": {
+                "type": "select",
+                "label": "Animations",
+                "help": "Reduced removes transitions for everyone. Visitors who ask their device for reduced motion always get it.",
+                "tab": "Appearance",
+                "options": { "full": "Subtle", "reduced": "Reduced" },
+                "default": "full",
+                "attribute": "data-obsidian-motion"
+            },
+            "sidebar": {
+                "type": "select",
+                "label": "Sidebar on wide screens",
+                "help": "How the sidebar starts. Each user can still collapse or expand it; the browser remembers their choice.",
+                "tab": "Layout",
+                "options": { "expanded": "Expanded", "collapsed": "Collapsed" },
+                "default": "expanded",
+                "attribute": "data-obsidian-sidebar"
+            },
+            "dashboardLayout": {
+                "type": "select",
+                "label": "Default server layout",
+                "help": "The dashboard's layout until a user picks one; the browser remembers their choice.",
+                "tab": "Layout",
+                "options": { "grid": "Grid", "list": "List" },
+                "default": "grid",
+                "attribute": "data-obsidian-dashboard"
+            },
+            "logo": {
+                "type": "image",
+                "label": "Logo",
+                "help": "Shown in the sidebar and on the sign-in card in place of the panel's name.",
+                "tab": "Branding",
+                "token": "--brand-logo"
+            },
+            "loginBackground": {
+                "type": "image",
+                "label": "Sign-in background",
+                "help": "An optional image behind the sign-in card. It is dimmed so the card stays readable.",
+                "tab": "Branding",
+                "token": "--obsidian-login-background"
+            },
+            "footerText": {
+                "type": "text",
+                "label": "Footer text",
+                "help": "A line shown at the bottom of the sidebar, such as a support address. Plain text only.",
+                "tab": "Branding",
+                "maxLength": 120
+            }
+        }
+    }
+}

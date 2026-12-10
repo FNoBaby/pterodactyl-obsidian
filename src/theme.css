@@ -1,0 +1,184 @@
+/*
+ * Obsidian: the theme stylesheet. The panel links its own stylesheet, then this one.
+ *
+ * The entry import builds the panel's stylesheet with every class the panel uses plus this theme's,
+ * so the theme's utilities are ordered with the panel's. Everything after it is Obsidian's.
+ */
+@import '@pterodactyl/sdk/theme-entry.css';
+@import './styles/tokens.css';
+
+/* The theme's own markup, so Tailwind sees the classes in its views and skins. */
+@source './**/*.{ts,tsx}';
+
+/* ── Fonts: self-hosted, SIL OFL 1.1 (src/fonts/*-OFL.txt). Nothing loads from another origin. ── */
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+        U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('./fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+        U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'JetBrains Mono Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 800;
+    src: url('./fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+        U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'JetBrains Mono Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 800;
+    src: url('./fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2-variations');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+        U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+    --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-header: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* The console reads --font-mono when it measures its canvas font. */
+    --font-mono:
+        'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
+        monospace;
+
+    /* Borders, not shadows: every shadow-sm…lg the panel uses draws a hairline instead. */
+    --shadow-2xs: none;
+    --shadow-xs: none;
+    --shadow-sm: 0 0 0 1px var(--border);
+    --shadow-md: 0 0 0 1px var(--border);
+    --shadow-lg: 0 0 0 1px var(--border);
+    /* Overlays (dialogs, menus) keep a soft drop so they separate from the page. */
+    --shadow-xl: 0 0 0 1px var(--border), 0 16px 40px -16px rgb(0 0 0 / 0.75);
+    --shadow-2xl: 0 0 0 1px var(--border), 0 24px 64px -24px rgb(0 0 0 / 0.8);
+
+    --default-transition-duration: 160ms;
+    --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/*
+ * The radius scale. Classic draws nearly everything with rounded-sm, so rounded-sm is the control
+ * radius (8px) and rounded-lg the card radius (12px). The radius setting moves all of them.
+ */
+@theme inline {
+    --radius-xs: var(--obsidian-radius-small);
+    --radius-sm: var(--obsidian-radius-control);
+    --radius-md: var(--obsidian-radius-control);
+    --radius-lg: var(--obsidian-radius-card);
+    --radius-xl: calc(var(--obsidian-radius-card) + 4px);
+    --radius-2xl: calc(var(--obsidian-radius-card) + 8px);
+    --shadow-navigation-active: inset 0 -2px 0 var(--accent);
+    --shadow-progress: none;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────────────────────────── */
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    body {
+        font-family: var(--font-sans);
+        letter-spacing: -0.006em;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        letter-spacing: -0.015em;
+    }
+
+    code,
+    kbd,
+    pre,
+    samp {
+        font-family: var(--font-mono);
+        font-feature-settings: normal;
+    }
+
+    ::selection {
+        background: var(--selection);
+        color: var(--selection-foreground);
+    }
+
+    /* One focus ring everywhere: the accent, offset from the element, never on mouse clicks. */
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+
+    a {
+        text-underline-offset: 3px;
+    }
+}
+
+/* ── Components the skins cannot reach ───────────────────────────────────────────────────────── */
+@layer components {
+    /* Tabular figures wherever the panel prints usage, so numbers do not jitter as they update. */
+    [data-ui='stat'],
+    [data-ui='table'] td,
+    [data-ui='progress-bar'] {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* The console: a recessed surface with the card radius and a hairline. */
+    .bg-terminal {
+        border: 1px solid var(--border);
+    }
+
+    /* The dialog backdrop: a flat scrim, no blur. */
+    [data-ui='dialog'][data-part='backdrop'] {
+        background-color: rgb(0 0 0 / 0.6);
+    }
+
+    /* Sign-in background: a dimmed image when the setting holds one, the page colour otherwise. */
+    .obsidian-auth-backdrop {
+        background-color: var(--background);
+        background-image:
+            linear-gradient(rgb(9 9 11 / 0.72), rgb(9 9 11 / 0.92)), var(--obsidian-login-background, none);
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+/* ── Motion ──────────────────────────────────────────────────────────────────────────────────── */
+/*
+ * Transitions go when the visitor's device asks for reduced motion, or when an administrator picks
+ * Reduced. Spinners keep spinning: they are the only sign that something is loading.
+ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+[data-obsidian-motion='reduced'] *,
+[data-obsidian-motion='reduced'] *::before,
+[data-obsidian-motion='reduced'] *::after {
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+}

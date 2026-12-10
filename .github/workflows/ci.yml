@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, test, build, package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The SDK is linked from a panel checkout pinned to a verified release commit.
+      - name: Cache the panel checkout
+        uses: actions/cache@v4
+        with:
+          path: .panel
+          key: panel-${{ hashFiles('scripts/setup-sdk.sh') }}
+
+      - name: Prepare the SDK
+        run: bash scripts/setup-sdk.sh
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npm run verify
+
+      - name: Package
+        run: |
+          node scripts/pack.mjs
+          node scripts/verify-package.mjs dist/release/obsidian-*.pteroext
+
+      - name: Check the install script
+        run: bash -n scripts/install.sh && bash -n scripts/setup-sdk.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obsidian-pteroext
+          path: dist/release/
+          if-no-files-found: error
+
+  browsers:
+    name: Screenshots and accessibility (Chromium, Firefox, WebKit)
+    runs-on: ubuntu-24.04
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: .panel
+          key: panel-${{ hashFiles('scripts/setup-sdk.sh') }}
+      - run: bash scripts/setup-sdk.sh
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run build
+      - run: npm run screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: docs/screenshots/

@@ -1,0 +1,229 @@
+/*
+ * Obsidian design tokens.
+ *
+ * Two tiers:
+ *   1. --obsidian-* tokens: the palette and shape of this theme, named for what they are.
+ *   2. The panel's role tokens (--background, --primary, --sidebar, --terminal-*, …), the ones the
+ *      panel's own classes read, mapped onto tier 1.
+ *
+ * Settings from extension.json reach this file as attributes on <html> (data-obsidian-*) or as
+ * tokens the panel writes into <style id="theme-settings"> as :root:root { … }.
+ */
+
+/* ── Tier 1: palette ─────────────────────────────────────────────────────────────────────────── */
+:root {
+    /* Surfaces, darkest to lightest. */
+    --obsidian-bg: #09090b;
+    --obsidian-sidebar: #111113;
+    --obsidian-card: #18181b;
+    --obsidian-elevated: #202024;
+    --obsidian-hover: #252529;
+    --obsidian-border: #27272a;
+    --obsidian-border-strong: #3f3f46;
+
+    /* Text. Muted is for icons and decorative marks only: at ~3.9:1 on cards it is too faint for text. */
+    --obsidian-text: #fafafa;
+    --obsidian-text-secondary: #a1a1aa;
+    --obsidian-text-muted: #71717a;
+    --obsidian-ink: #09090b;
+
+    /* Status colours: fixed, whatever the accent. */
+    --obsidian-success: #4ade80;
+    --obsidian-warning: #fbbf24;
+    --obsidian-error: #ef4444;
+    --obsidian-error-text: #f87171;
+    --obsidian-info: #60a5fa;
+    --obsidian-caution: #fb923c;
+
+    /* The accent presets. data-obsidian-accent picks one; Custom reads the colour setting. */
+    --obsidian-accent-emerald: #34d399;
+    --obsidian-accent-indigo: #818cf8;
+    --obsidian-accent-purple: #a78bfa;
+    --obsidian-accent-blue: #60a5fa;
+    --obsidian-accent-rose: #fb7185;
+    --obsidian-accent-orange: #fb923c;
+    --obsidian-accent-cyan: #22d3ee;
+    --obsidian-accent: var(--obsidian-accent-emerald);
+
+    /* Shape. The radius setting swaps these three. */
+    --obsidian-radius-card: 12px;
+    --obsidian-radius-control: 8px;
+    --obsidian-radius-small: 6px;
+
+    /* Layout. */
+    --obsidian-sidebar-width: 15rem;
+    --obsidian-sidebar-collapsed-width: 4rem;
+    --obsidian-topbar-height: 3.5rem;
+    --obsidian-duration: 160ms;
+    --obsidian-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-obsidian-accent='indigo'] {
+    --obsidian-accent: var(--obsidian-accent-indigo);
+}
+[data-obsidian-accent='purple'] {
+    --obsidian-accent: var(--obsidian-accent-purple);
+}
+[data-obsidian-accent='blue'] {
+    --obsidian-accent: var(--obsidian-accent-blue);
+}
+[data-obsidian-accent='rose'] {
+    --obsidian-accent: var(--obsidian-accent-rose);
+}
+[data-obsidian-accent='orange'] {
+    --obsidian-accent: var(--obsidian-accent-orange);
+}
+[data-obsidian-accent='cyan'] {
+    --obsidian-accent: var(--obsidian-accent-cyan);
+}
+[data-obsidian-accent='custom'] {
+    --obsidian-accent: var(--obsidian-custom-accent, var(--obsidian-accent-emerald));
+}
+
+[data-obsidian-radius='sharp'] {
+    --obsidian-radius-card: 6px;
+    --obsidian-radius-control: 4px;
+    --obsidian-radius-small: 3px;
+}
+[data-obsidian-radius='round'] {
+    --obsidian-radius-card: 16px;
+    --obsidian-radius-control: 10px;
+    --obsidian-radius-small: 8px;
+}
+
+/* ── Tier 2: the panel's role tokens ─────────────────────────────────────────────────────────── */
+:root {
+    --radius: var(--obsidian-radius-control);
+    --layout-sidebar-width: var(--obsidian-sidebar-width);
+    --layout-content-width: 80rem;
+    --spinner-overlay-opacity: 70%;
+}
+
+/* Obsidian offers only the dark scheme, so its colours sit on both :root and .dark. */
+:root,
+.dark {
+    --color-scheme: dark;
+    --theme-color: var(--obsidian-bg);
+
+    --background: var(--obsidian-bg);
+    --foreground: var(--obsidian-text);
+    --card: var(--obsidian-card);
+    --card-foreground: var(--obsidian-text);
+    --popover: var(--obsidian-elevated);
+    --popover-foreground: var(--obsidian-text);
+    --muted: var(--obsidian-elevated);
+    --muted-foreground: var(--obsidian-text-secondary);
+    --sunken: var(--obsidian-sidebar);
+    --border: var(--obsidian-border);
+    --input: var(--obsidian-sidebar);
+    --input-border: var(--obsidian-border);
+
+    --primary: var(--obsidian-accent);
+    /* Text on the accent. Near-black suits every preset; see the @supports rule below for custom. */
+    --primary-foreground: var(--obsidian-ink);
+    --ring: color-mix(in oklab, var(--obsidian-accent) 70%, transparent);
+    --accent: var(--obsidian-accent);
+    --accent-foreground: var(--primary-foreground);
+
+    --secondary: var(--obsidian-hover);
+    --secondary-foreground: var(--obsidian-text);
+
+    --destructive: var(--obsidian-error);
+    --destructive-foreground: var(--obsidian-ink);
+    --success: var(--obsidian-success);
+    --success-foreground: var(--obsidian-ink);
+    --warning: var(--obsidian-warning);
+    --warning-foreground: var(--obsidian-ink);
+    --caution: var(--obsidian-caution);
+    --caution-foreground: var(--obsidian-ink);
+    --state-foreground: var(--obsidian-ink);
+
+    /* Chart series: the accent leads, then the status-independent hues. */
+    --chart-1: var(--obsidian-accent);
+    --chart-2: var(--obsidian-info);
+    --chart-3: #a78bfa;
+    --chart-4: var(--obsidian-warning);
+    --chart-5: #f472b6;
+
+    --sidebar: var(--obsidian-sidebar);
+    --sidebar-foreground: var(--obsidian-text-secondary);
+    --sidebar-primary: var(--obsidian-elevated);
+    --sidebar-primary-foreground: var(--obsidian-text);
+    --sidebar-accent: var(--obsidian-hover);
+    --sidebar-accent-foreground: var(--obsidian-text);
+    --sidebar-border: var(--obsidian-border);
+    --sidebar-ring: var(--ring);
+
+    --selection: color-mix(in oklab, var(--obsidian-accent) 35%, transparent);
+    --selection-foreground: var(--obsidian-text);
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: var(--obsidian-border-strong);
+    --scrollbar-thumb-fill: var(--obsidian-border);
+
+    /* Console: a recessed black with a muted ANSI set tuned for #09090b. */
+    --terminal-background: #0c0c0e;
+    --terminal-foreground: #e4e4e7;
+    --terminal-cursor: var(--obsidian-accent);
+    --terminal-selection: color-mix(in oklab, var(--obsidian-accent) 30%, #0c0c0e);
+    --terminal-selection-foreground: #fafafa;
+    --terminal-ansi-black: #27272a;
+    --terminal-ansi-red: #f87171;
+    --terminal-ansi-green: #4ade80;
+    --terminal-ansi-yellow: #fbbf24;
+    --terminal-ansi-blue: #60a5fa;
+    --terminal-ansi-magenta: #c084fc;
+    --terminal-ansi-cyan: #22d3ee;
+    --terminal-ansi-white: #d4d4d8;
+    --terminal-ansi-bright-black: #71717a;
+    --terminal-ansi-bright-red: #fca5a5;
+    --terminal-ansi-bright-green: #86efac;
+    --terminal-ansi-bright-yellow: #fde68a;
+    --terminal-ansi-bright-blue: #93c5fd;
+    --terminal-ansi-bright-magenta: #d8b4fe;
+    --terminal-ansi-bright-cyan: #67e8f9;
+    --terminal-ansi-bright-white: #fafafa;
+
+    /* File editor. */
+    --editor-background: #0c0c0e;
+    --editor-foreground: #e4e4e7;
+    --editor-caret: var(--obsidian-accent);
+    --editor-selection: color-mix(in oklab, var(--obsidian-accent) 22%, #0c0c0e);
+    --editor-selected-foreground: #fafafa;
+    --editor-border: var(--obsidian-border);
+    --editor-muted: var(--obsidian-text-muted);
+    --editor-active-line: #141416;
+    --editor-search-match: color-mix(in oklab, var(--obsidian-warning) 25%, #0c0c0e);
+    --editor-search-match-selected: color-mix(in oklab, var(--obsidian-warning) 45%, #0c0c0e);
+    --editor-tooltip: var(--obsidian-elevated);
+    --editor-tooltip-border: var(--obsidian-border);
+    --editor-panel-shadow: 0 0 0 1px var(--obsidian-border), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+    --editor-dialog-shadow: 0 0 0 1px var(--obsidian-border), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+    --editor-syntax-keyword: #c084fc;
+    --editor-syntax-name: #e4e4e7;
+    --editor-syntax-function: #60a5fa;
+    --editor-syntax-constant: #fb923c;
+    --editor-syntax-definition: #67e8f9;
+    --editor-syntax-type: #fbbf24;
+    --editor-syntax-operator: #a1a1aa;
+    --editor-syntax-string: #86efac;
+    --editor-syntax-invalid: #f87171;
+}
+
+/*
+ * A custom accent may be dark, so text on it picks near-black or white from the accent's OKLCH
+ * lightness: below 0.68 white, otherwise near-black (L 0.13 ≈ #09090b). It sits in @supports because
+ * the CSS compiler drops a plain fallback declaration beside it, and a browser without relative
+ * colours would then get no colour at all; such browsers keep near-black, right for every preset.
+ */
+@supports (color: oklch(from red l c h)) {
+    :root,
+    .dark {
+        --primary-foreground: oklch(from var(--obsidian-accent) clamp(0.13, (0.68 - l) * 1000, 1) 0 0);
+    }
+}
+
+/* Density: every p-*, m-*, gap-* and w-* class multiplies --spacing (Tailwind's is 0.25rem). */
+[data-obsidian-density='compact'] {
+    --spacing: 0.2rem;
+    --obsidian-topbar-height: 3rem;
+}

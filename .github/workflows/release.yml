@@ -1,0 +1,40 @@
+name: Release
+
+# Publishes a GitHub release with the .pteroext and its checksum when a version tag is pushed.
+# Nothing is deployed anywhere: installing on a panel stays a manual step (docs/installation).
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bash scripts/setup-sdk.sh
+      - run: npm ci --no-audit --no-fund
+
+      - name: The tag matches the manifest
+        run: |
+          version="$(node -p "require('./extension.json').version")"
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME is not v$version"; exit 1; }
+
+      - run: npm run check
+      - run: |
+          node scripts/pack.mjs
+          node scripts/verify-package.mjs dist/release/obsidian-*.pteroext
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The notes are this version's section of the changelog.
+          awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/release/obsidian-*.pteroext dist/release/SHA256SUMS \
+            --title "Obsidian $GITHUB_REF_NAME" --notes-file notes.md --draft

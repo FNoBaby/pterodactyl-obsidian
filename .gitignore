@@ -1,0 +1,27 @@
+# Dependencies and the locally packed SDK (scripts/setup-sdk.sh rebuilds it)
+/node_modules/
+/.panel/
+/vendor/
+
+# Build output and release archives
+/dist/
+/preview/dist/
+/release/
+*.pteroext
+*.tgz
+
+# Test output (screenshots worth keeping are copied to docs/screenshots)
+/test-results/
+/playwright-report/
+/preview/screenshots/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/

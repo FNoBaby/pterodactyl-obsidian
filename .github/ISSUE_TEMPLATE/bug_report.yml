@@ -1,0 +1,57 @@
+name: Bug report
+description: Something looks or works wrong with Obsidian active.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open …\n2. Click …"
+    validations:
+      required: true
+  - type: dropdown
+    id: safe-mode
+    attributes:
+      label: Does it also happen with ?safe_mode=1 (the stock look)?
+      options:
+        - "No, only with Obsidian"
+        - "Yes, also in safe mode (probably a panel bug)"
+        - "Not checked"
+    validations:
+      required: true
+  - type: input
+    id: obsidian
+    attributes:
+      label: Obsidian version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: panel
+    attributes:
+      label: Pterodactyl Panel version
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "Firefox 159, desktop"
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors
+      description: Lines starting with [extensions] are especially useful.
+      render: text
+  - type: textarea
+    id: extensions
+    attributes:
+      label: Other extensions enabled
