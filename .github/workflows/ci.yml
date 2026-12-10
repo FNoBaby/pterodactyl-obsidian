@@ -25,7 +25,7 @@ jobs:
 
       # The SDK is linked from a panel checkout pinned to a verified release commit.
       - name: Cache the panel checkout
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .panel
           key: panel-${{ hashFiles('scripts/setup-sdk.sh') }}
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .panel
           key: panel-${{ hashFiles('scripts/setup-sdk.sh') }}
