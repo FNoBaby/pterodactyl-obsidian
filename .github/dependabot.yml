@@ -8,6 +8,19 @@ updates:
     ignore:
       # Linked from the pinned panel checkout (scripts/setup-sdk.sh), not from npm.
       - dependency-name: "@pterodactyl/sdk"
+      # The build and test toolchain follows the Pterodactyl panel the SDK comes from, so major
+      # versions move only with a panel upgrade. Minor and patch updates still come through.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitest/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "jsdom"
+        update-types: ["version-update:semver-major"]
+      # Matches the Node.js version CI and the build run on (22).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
