@@ -182,3 +182,13 @@
     transition-duration: 0ms !important;
     scroll-behavior: auto !important;
 }
+
+/*
+ * Pages start at the gutter, in line with the top bar, instead of centring in a column: beside a
+ * sidebar, a centred column leaves a gap on the left and misaligns with the breadcrumbs above it.
+ * Unlayered, so it outranks the panel's page-width utility; a container that sets --layout-gutter
+ * to 0px for a nested page-width still gets none.
+ */
+.page-width {
+    margin-inline: var(--layout-gutter);
+}

@@ -157,7 +157,7 @@ The active theme cannot be disabled or removed, so first switch everyone back to
 
 On Docker, prefix the commands with `docker exec -u nginx -w /app <panel-container>`. After removal
 nothing of Obsidian remains on the server: it had no tables or core files. Users' browsers may keep two
-harmless `localStorage` keys, `obsidian.sidebar` and `obsidian.dashboard-layout`.
+harmless `localStorage` keys, `obsidian.sidebar-choice` and `obsidian.dashboard-choice`.
 
 ## Persistence
 

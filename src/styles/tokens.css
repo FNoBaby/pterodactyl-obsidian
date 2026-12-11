@@ -95,7 +95,8 @@
 :root {
     --radius: var(--obsidian-radius-control);
     --layout-sidebar-width: var(--obsidian-sidebar-width);
-    --layout-content-width: 80rem;
+    /* Pages line up with the top bar (see .page-width in theme.css), so the width is only a cap. */
+    --layout-content-width: 100rem;
     --spinner-overlay-opacity: 70%;
 }
 
@@ -226,4 +227,12 @@
 [data-obsidian-density='compact'] {
     --spacing: 0.2rem;
     --obsidian-topbar-height: 3rem;
+}
+
+/* The space beside page content: the top bar's padding (px-4, sm:px-6), so pages line up with it. */
+@media (width >= 40rem) {
+    :root,
+    .dark {
+        --layout-gutter: calc(var(--spacing) * 6);
+    }
 }
