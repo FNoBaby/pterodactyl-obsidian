@@ -57,7 +57,43 @@ describe('layout.app (the sidebar shell)', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
 
         expect(shell.getAttribute('data-collapsed')).toBe('true');
-        expect(window.localStorage.getItem('obsidian.sidebar')).toBe('collapsed');
+        expect(window.localStorage.getItem('obsidian.sidebar-choice')).toBe('collapsed');
+    });
+
+    test('stores nothing until the user chooses, so the admin default keeps applying', () => {
+        rendered = renderView('layout.app', { themes, fixture: 'user' });
+        expect(window.localStorage.getItem('obsidian.sidebar-choice')).toBeNull();
+        rendered.unmount();
+
+        // The administrator later changes the default: a browser that never chose follows it.
+        document.documentElement.setAttribute('data-obsidian-sidebar', 'collapsed');
+        try {
+            rendered = renderView('layout.app', { themes, fixture: 'user' });
+            expect(rendered.container.querySelector('[data-obsidian-shell]')?.getAttribute('data-collapsed')).toBe('true');
+        } finally {
+            document.documentElement.removeAttribute('data-obsidian-sidebar');
+        }
+    });
+
+    test("choosing the administrator's default again clears the stored choice", () => {
+        rendered = renderView('layout.app', { themes, fixture: 'user' });
+        fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
+        expect(window.localStorage.getItem('obsidian.sidebar-choice')).toBe('collapsed');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }));
+        expect(window.localStorage.getItem('obsidian.sidebar-choice')).toBeNull();
+    });
+
+    test('drops the value 1.0.0 stored on first render, so the admin default applies again', () => {
+        window.localStorage.setItem('obsidian.sidebar', 'expanded');
+        document.documentElement.setAttribute('data-obsidian-sidebar', 'collapsed');
+        try {
+            rendered = renderView('layout.app', { themes, fixture: 'user' });
+            expect(rendered.container.querySelector('[data-obsidian-shell]')?.getAttribute('data-collapsed')).toBe('true');
+            expect(window.localStorage.getItem('obsidian.sidebar')).toBeNull();
+        } finally {
+            document.documentElement.removeAttribute('data-obsidian-sidebar');
+        }
     });
 
     test("starts collapsed when that is the administrator's default", () => {
@@ -131,7 +167,24 @@ describe('dashboard.serverList', () => {
         fireEvent.click(screen.getByRole('button', { name: 'List' }));
 
         expect(screen.getByRole('button', { name: 'List' }).getAttribute('aria-pressed')).toBe('true');
-        expect(window.localStorage.getItem('obsidian.dashboard-layout')).toBe('list');
+        expect(window.localStorage.getItem('obsidian.dashboard-choice')).toBe('list');
+    });
+
+    test('follows the admin default layout until the user picks one', () => {
+        document.documentElement.setAttribute('data-obsidian-dashboard', 'list');
+        try {
+            rendered = renderView('dashboard.serverList', { themes, fixture: 'servers' });
+            expect(screen.getByRole('button', { name: 'List' }).getAttribute('aria-pressed')).toBe('true');
+            expect(window.localStorage.getItem('obsidian.dashboard-choice')).toBeNull();
+
+            // Picking the default again stores nothing.
+            fireEvent.click(screen.getByRole('button', { name: 'Grid' }));
+            expect(window.localStorage.getItem('obsidian.dashboard-choice')).toBe('grid');
+            fireEvent.click(screen.getByRole('button', { name: 'List' }));
+            expect(window.localStorage.getItem('obsidian.dashboard-choice')).toBeNull();
+        } finally {
+            document.documentElement.removeAttribute('data-obsidian-dashboard');
+        }
     });
 
     test('shows an empty state with no servers', () => {

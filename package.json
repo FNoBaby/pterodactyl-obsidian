@@ -1,7 +1,7 @@
 {
     "name": "obsidian-theme",
     "private": true,
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "author": "F_No_Baby",
     "description": "Obsidian: a minimal, premium dark theme for Pterodactyl Panel 2.0, built on the native theme system.",

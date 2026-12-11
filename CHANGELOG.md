@@ -5,6 +5,23 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-11
+
+### Fixed
+
+- **Sidebar on wide screens** and **Default server layout** now apply. The theme used to store the admin
+  default in the browser on the first visit, as if the user had chosen it, so later changes in the admin
+  area never reached that browser. Only a real toggle is stored now, and choosing the admin default again
+  clears it. Values stored by 1.0.0 are discarded once, so every browser follows the admin setting again.
+- Pages line up with the top bar instead of centring in a narrower column, which left an uneven gap
+  beside the sidebar on wide screens. The page gutter matches the top bar's padding.
+- The dashboard grid fits as many cards (at least 24rem wide) as the page has room for, rather than
+  choosing columns from the window width.
+
+### Changed
+
+- The browser keeps preferences under `obsidian.sidebar-choice` and `obsidian.dashboard-choice`.
+
 ## [1.0.0] - 2026-12-10
 
 First public release, installed and running on a Pterodactyl 2.0.0 panel. Includes everything below.

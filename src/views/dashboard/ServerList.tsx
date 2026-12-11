@@ -112,7 +112,7 @@ function NoMatches({ onClear }: { onClear: () => void }) {
 /** Placeholder cards while the first page loads, the same size as the cards they stand for. */
 function Skeletons({ layout }: { layout: DashboardLayout }) {
     return (
-        <ul aria-hidden className={layout === 'grid' ? 'grid gap-3 sm:grid-cols-2 xl:grid-cols-3' : 'flex flex-col gap-2'}>
+        <ul aria-hidden className={layout === 'grid' ? 'grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(24rem,100%),1fr))]' : 'flex flex-col gap-2'}>
             {Array.from({ length: layout === 'grid' ? 6 : 4 }, (_, index) => (
                 <li key={index} className='rounded-lg border border-border bg-card p-4'>
                     <div className='flex items-center gap-3'>
@@ -268,7 +268,7 @@ export default function ServerList({ model, className }: ViewProps<'dashboard.se
                             <>
                                 <ul
                                     className={
-                                        layout === 'grid' ? 'grid gap-3 sm:grid-cols-2 xl:grid-cols-3' : 'flex flex-col gap-2'
+                                        layout === 'grid' ? 'grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(24rem,100%),1fr))]' : 'flex flex-col gap-2'
                                     }
                                 >
                                     {visible.map((item) => (
