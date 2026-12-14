@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { defineThemeConfig } from '@pterodactyl/sdk/vite';
+import { quietUseClient } from './scripts/quiet-use-client.mjs';
 
 // Licence texts travel with the code and fonts they cover: Obsidian's MIT licence, the OFL for the fonts,
 // and the notices for the bundled Lucide icons (ISC) and the rest.
@@ -16,4 +17,4 @@ const fontLicences = {
 };
 
 // Builds dist/client.js (src/theme.tsx and its lazy view chunks) and dist/theme.css (src/theme.css).
-export default defineThemeConfig({ entry: 'src/theme.tsx', stylesheet: 'src/theme.css', plugins: [fontLicences] });
+export default defineThemeConfig({ entry: 'src/theme.tsx', stylesheet: 'src/theme.css', plugins: [fontLicences, quietUseClient] });
