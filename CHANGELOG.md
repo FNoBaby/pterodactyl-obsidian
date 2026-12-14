@@ -5,6 +5,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-14
+
+### Fixed
+
+- Pages centre again on wide screens. 1.0.1 pinned them to the left at their maximum width, leaving an
+  empty strip on the right and the footer off-centre, most visibly in the admin area. The top bar now
+  centres with the page, so its breadcrumbs stay in line with the content at every width.
+
 ## [1.0.1] - 2026-12-11
 
 ### Fixed

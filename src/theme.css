@@ -184,11 +184,9 @@
 }
 
 /*
- * Pages start at the gutter, in line with the top bar, instead of centring in a column: beside a
- * sidebar, a centred column leaves a gap on the left and misaligns with the breadcrumbs above it.
- * Unlayered, so it outranks the panel's page-width utility; a container that sets --layout-gutter
- * to 0px for a nested page-width still gets none.
+ * The top bar lines up with the page below it: the same gutter, and, once pages reach their cap
+ * (--layout-content-width), the same centring as the panel's page-width utility.
  */
-.page-width {
-    margin-inline: var(--layout-gutter);
+.obsidian-topbar {
+    padding-inline: max(var(--layout-gutter), (100% - var(--layout-content-width)) / 2);
 }
