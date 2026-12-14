@@ -9,6 +9,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - Builds no longer print a `MODULE_LEVEL_DIRECTIVE` warning for every library file that starts with
   `"use client"`. The directive has no meaning in a browser-only bundle; other warnings still show.
+- The Release workflow can be run by hand from the Actions tab. It tags the current commit with the
+  version in `extension.json` and creates the release, as a draft or published.
 
 ### Changed
 

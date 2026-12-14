@@ -94,5 +94,11 @@ Then check the pages your change touches. Remove everything with
 
 1. Bump `version` in both `extension.json` and `package.json` (a test checks they match).
 2. Update `CHANGELOG.md`.
-3. Commit, tag `v<version>`, push the tag. The release workflow builds, checks, packs and opens a
-   **draft** GitHub release with the archive and checksum. Publishing it is a manual step.
+3. Push to `main`, then either:
+   - **From GitHub:** Actions > Release > Run workflow, on `main`. It reads the version from
+     `extension.json`, checks the tag is new and the changelog has its section, then creates the tag
+     and the release together. Tick **Publish** to release at once; otherwise it stays a draft.
+   - **From git:** tag `v<version>` and push the tag. That always opens a **draft** release.
+
+   Either way the workflow runs every check, packs the archive and attaches it with `SHA256SUMS`;
+   the notes are the version's changelog section.

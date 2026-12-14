@@ -1,13 +1,27 @@
 name: Release
 
-# Publishes a GitHub release with the .pteroext and its checksum when a version tag is pushed.
+# Builds the .pteroext and its checksum and creates a GitHub release. Two ways in:
+#  - Push a version tag (v1.2.3): the release is a draft for that tag.
+#  - Run it by hand (Actions > Release > Run workflow) on a branch, normally main: it reads the
+#    version from extension.json, then creates the tag on that commit along with the release.
 # Nothing is deployed anywhere: installing on a panel stays a manual step (docs/installation).
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the release now (unticked leaves a draft to review and publish)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+
+# One release at a time; never cancel one half-way through.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -20,21 +34,43 @@ jobs:
       - run: bash scripts/setup-sdk.sh
       - run: npm ci --no-audit --no-fund
 
-      - name: The tag matches the manifest
+      - name: Work out the tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version="$(node -p "require('./extension.json').version")"
-          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME is not v$version"; exit 1; }
+          tag="v$version"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            [ "$tag" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME is not $tag (extension.json)"; exit 1; }
+          else
+            # A manual run makes the tag itself, so the version must be new.
+            if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+              echo "::error::$tag already exists. Bump the version in extension.json and package.json first."
+              exit 1
+            fi
+            grep -q "^## \[$version\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no [$version] section"; exit 1; }
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - run: npm run check
       - run: |
           node scripts/pack.mjs
           node scripts/verify-package.mjs dist/release/obsidian-*.pteroext
 
-      - name: Publish the release
+      - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         run: |
           # The notes are this version's section of the changelog.
-          awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/release/obsidian-*.pteroext dist/release/SHA256SUMS \
-            --title "Obsidian $GITHUB_REF_NAME" --notes-file notes.md --draft
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
+          state=--draft
+          [ "$PUBLISH" = true ] && state=--latest
+          # --target makes the tag on this commit when it does not exist yet (manual runs).
+          gh release create "$TAG" dist/release/obsidian-*.pteroext dist/release/SHA256SUMS \
+            --target "$GITHUB_SHA" --title "Obsidian $TAG" --notes-file notes.md $state
+          echo "$TAG: $(gh release view "$TAG" --json url -q .url)" >> "$GITHUB_STEP_SUMMARY"
