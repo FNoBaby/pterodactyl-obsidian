@@ -5,6 +5,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Builds no longer print a `MODULE_LEVEL_DIRECTIVE` warning for every library file that starts with
+  `"use client"`. The directive has no meaning in a browser-only bundle; other warnings still show.
+
+### Changed
+
+- Builds no longer print a `MODULE_LEVEL_DIRECTIVE` warning for every library file that starts with
+  `"use client"`. The directive has no meaning in a browser-only bundle; other warnings still show.
+
 ## [1.0.2] - 2026-12-14
 
 ### Fixed
